@@ -1,0 +1,155 @@
+/* 今日运势的动态特效：抽签摇动 / 各等级氛围（烟花·星光·花瓣·光点·微风） */
+
+/* 特效层垫底，避免遮挡文字（内容用 position:relative + z-index:1 提层） */
+.fx-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 抽签时签筒晃动 */
+  @keyframes fx-sign-shake {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    20% {
+      transform: rotate(-13deg);
+    }
+    40% {
+      transform: rotate(11deg);
+    }
+    60% {
+      transform: rotate(-8deg);
+    }
+    80% {
+      transform: rotate(6deg);
+    }
+  }
+  .fortune-sign-shake {
+    transform-origin: 50% 92%;
+    animation: fx-sign-shake 0.5s ease-in-out infinite;
+  }
+
+  /* 大吉：烟花粒子 */
+  @keyframes fx-firework {
+    0% {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(var(--tx), var(--ty)) scale(0.3);
+      opacity: 0;
+    }
+  }
+  .firework-particle {
+    position: absolute;
+    border-radius: 999px;
+    animation: fx-firework 1.2s ease-out forwards;
+  }
+
+  /* 中吉：星光闪烁 */
+  @keyframes fx-twinkle {
+    0%,
+    100% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  .star-particle {
+    position: absolute;
+    border-radius: 999px;
+    background: #ffe9a8;
+    box-shadow: 0 0 8px #ffe9a8;
+    animation: fx-twinkle 2s ease-in-out infinite;
+  }
+
+  /* 小吉：花瓣飘落 */
+  @keyframes fx-fall {
+    0% {
+      top: -12%;
+      transform: translateX(0) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.9;
+    }
+    90% {
+      opacity: 0.9;
+    }
+    100% {
+      top: 112%;
+      transform: translateX(var(--drift)) rotate(300deg);
+      opacity: 0;
+    }
+  }
+  .petal-particle {
+    position: absolute;
+    top: -12%;
+    border-radius: 60% 0 60% 0;
+    background: #f7b8cd;
+    animation: fx-fall 5s linear infinite;
+  }
+
+  /* 吉：暖色光点上浮 */
+  @keyframes fx-rise {
+    0% {
+      bottom: -10%;
+      transform: translateX(0) scale(1);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.85;
+    }
+    85% {
+      opacity: 0.7;
+    }
+    100% {
+      bottom: 108%;
+      transform: translateX(var(--drift)) scale(0.6);
+      opacity: 0;
+    }
+  }
+  .mote-particle {
+    position: absolute;
+    bottom: -10%;
+    border-radius: 999px;
+    background: radial-gradient(circle at 30% 30%, #fff3c4, #f6c86a);
+    box-shadow: 0 0 10px #f6c86a;
+    animation: fx-rise 3.6s ease-in infinite;
+  }
+
+  /* 平：微风掠线 */
+  @keyframes fx-breeze {
+    0% {
+      transform: translateX(-10vw) translateY(0);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.4;
+    }
+    100% {
+      transform: translateX(110vw) translateY(var(--dy));
+      opacity: 0;
+    }
+  }
+  .breeze-streak {
+    position: absolute;
+    left: -10%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.3;
+    animation: fx-breeze 3s linear infinite;
+  }
+}

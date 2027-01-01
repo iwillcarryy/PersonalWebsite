@@ -6,11 +6,21 @@ import { useMenuStore } from './useMenuStore'
 import { SLOTS, defaultSlotByNow } from './rouletteData'
 import type { Dish, MealSlot } from './types'
 
+// "就吃这个"之后显示的活泼庆祝语（随机抽一句，带入菜名）
+const CELEBRATIONS: ((name: string) => string)[] = [
+  (n) => `那就去好好享受「${n}」吧，记得细嚼慢咽～`,
+  (n) => `好眼光！「${n}」这就给你安排上 🍽️`,
+  (n) => `决定了！祝你和「${n}」有个美好的一餐 ✨`,
+  (n) => `去吧去吧，「${n}」不会让你失望的 😋`,
+  (n) => `「${n}」已经听到你的召唤啦，开动吧！`,
+]
+
 export default function RoulettePage() {
   const { theme } = useTheme()
   const { store, addDish, removeDish, resetSlot, pushHistory } = useMenuStore()
   const [slot, setSlot] = useState<MealSlot>(() => defaultSlotByNow())
   const [result, setResult] = useState<Dish | null>(null)
+  const [celebrate, setCelebrate] = useState<{ name: string; line: string } | null>(null)
   const [manageOpen, setManageOpen] = useState(false)
   const [draft, setDraft] = useState('')
   const wheelRef = useRef<WheelHandle>(null)
@@ -25,6 +35,8 @@ export default function RoulettePage() {
   function confirm() {
     if (!result) return
     pushHistory(slot, result.name)
+    const line = CELEBRATIONS[Math.floor(Math.random() * CELEBRATIONS.length)](result.name)
+    setCelebrate({ name: result.name, line })
     setResult(null)
   }
 
@@ -48,7 +60,7 @@ export default function RoulettePage() {
       {isMin ? (
         <div className="mb-6">
           <Link to="/" className="min-kicker hover:underline">
-            ← 一个人的客厅
+            ← x的客厅
           </Link>
           <div className="mt-2 flex items-baseline justify-between border-b border-[color:var(--border)] pb-2">
             <h1 className="min-hero__title" style={{ fontSize: 'clamp(1.6rem,4vw,2.6rem)' }}>
@@ -184,6 +196,26 @@ export default function RoulettePage() {
               </li>
             ))}
           </ul>
+        </div>
+      )}
+
+      {/* 庆祝提示：选了"就吃这个"之后 */}
+      {celebrate && (
+        <div
+          className="dialog-backdrop fixed inset-0 z-50 flex items-center justify-center p-5"
+          onClick={() => setCelebrate(null)}
+        >
+          <div
+            className="dialog w-full max-w-sm p-7 text-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="text-4xl">🎉</p>
+            <p className="muted mt-2 text-sm">{celebrate.name}</p>
+            <p className="section-title my-3 text-xl leading-relaxed">{celebrate.line}</p>
+            <button type="button" className="btn mt-3" onClick={() => setCelebrate(null)}>
+              好嘞，开动！
+            </button>
+          </div>
         </div>
       )}
 

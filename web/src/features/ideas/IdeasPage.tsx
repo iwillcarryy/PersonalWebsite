@@ -83,7 +83,7 @@ export default function IdeasPage() {
       {isMin ? (
         <div className="mb-6">
           <Link to="/" className="min-kicker hover:underline">
-            ← 一个人的客厅
+            ← x的客厅
           </Link>
           <div className="mt-2 flex items-baseline justify-between border-b border-[color:var(--border)] pb-2">
             <h1 className="min-hero__title" style={{ fontSize: 'clamp(1.6rem,4vw,2.6rem)' }}>

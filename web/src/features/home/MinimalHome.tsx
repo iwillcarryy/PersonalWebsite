@@ -6,7 +6,7 @@ export default function MinimalHome() {
     <div className="page-minimal">
       {/* 封面 */}
       <section className="min-hero">
-        <div className="min-hero__meta">个人站 · Portfolio — 2026 · 还在搭建中</div>
+        <div className="min-hero__meta">个人站 · Portfolio — 2027 · 还在搭建中</div>
 
         <div className="min-hero__grid">
           <h1 className="min-hero__title">
@@ -25,7 +25,7 @@ export default function MinimalHome() {
         </div>
 
         <div className="min-hero__foot">
-          <span>一个人的客厅</span>
+          <span>x的客厅</span>
           <span>Index 01 / 03</span>
           <a href="#features" style={{ color: 'inherit' }}>
             看功能 ↓
@@ -63,7 +63,7 @@ export default function MinimalHome() {
         })}
       </section>
 
-      <footer className="min-foot">© 2026 · 一个人的客厅</footer>
+      <footer className="min-foot">© 2027 · x的客厅</footer>
     </div>
   )
 }

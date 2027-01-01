@@ -12,18 +12,18 @@ export default function Layout({ children }: { children: ReactNode }) {
         {theme === 'minimal' ? (
           <div className="flex items-baseline">
             <Link to="/" className="min-brand">
-              一个人的客厅
+              x的客厅
             </Link>
-            <span className="min-header-meta">Portfolio — 2026</span>
+            <span className="min-header-meta">Portfolio — 2027</span>
           </div>
         ) : theme === 'tech' ? (
           <Link to="/" className="tech-brand">
             <span className="led blink" />
-            SYS://一个人的客厅
+            SYS://x的客厅
           </Link>
         ) : (
           <Link to="/" className="brand text-lg transition-opacity hover:opacity-80 sm:text-xl">
-            ✦ 一个人的客厅
+            ✦ x的客厅
           </Link>
         )}
 

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { FEATURES } from '../../registry'
+import { FeatureIcon } from '../../components/SignIcon'
 
 export default function TechHome() {
   return (
@@ -29,7 +30,7 @@ export default function TechHome() {
             <span>MEM 64%</span>
             <span>PING 12ms</span>
             <span>MODE: IDLE</span>
-            <span>NODE: 一个人的客厅</span>
+            <span>NODE: x的客厅</span>
           </div>
         </div>
 
@@ -51,7 +52,9 @@ export default function TechHome() {
                     {available ? 'ACTIVE' : 'LOCKED'}
                   </span>
                 </div>
-                <div className="tech-mod__emoji">{f.emoji}</div>
+                <div className="tech-mod__emoji">
+                  <FeatureIcon id={f.id} emoji={f.emoji} size={28} />
+                </div>
                 <h3 className="tech-mod__title">{f.title}</h3>
                 <p className="tech-mod__desc">{f.description}</p>
                 <div className="tech-mod__cta">{available ? '打开 →' : '未解锁…'}</div>

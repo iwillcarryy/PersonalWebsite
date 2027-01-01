@@ -14,3 +14,4 @@ services:
       - IDEA_SALT=${IDEA_SALT:-change-me}
       - IDEAS_PER_MIN=${IDEAS_PER_MIN:-3}
       - IDEAS_PER_DAY=${IDEAS_PER_DAY:-20}
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-}

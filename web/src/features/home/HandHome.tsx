@@ -43,7 +43,7 @@ export default function HandHome() {
       <section id="features" className="mx-auto max-w-5xl scroll-mt-20 px-6 pb-28">
         <div className="mb-8 flex items-end gap-3">
           <h2 className="section-title text-2xl sm:text-3xl">这里能玩点啥</h2>
-          <span className="muted mb-1 text-sm">目前就一个，慢慢加…</span>
+          <span className="muted mb-1 text-sm">目前就几个，后面慢慢加。我知道你很急，但你先别急...</span>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (

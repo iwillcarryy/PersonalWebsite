@@ -27,6 +27,7 @@ class Settings:
     idea_salt: str
     ideas_per_min: int
     ideas_per_day: int
+    admin_token: str
 
 
 def _load() -> Settings:
@@ -36,6 +37,7 @@ def _load() -> Settings:
         idea_salt=os.environ.get("IDEA_SALT", "personal-web-ideas-salt"),
         ideas_per_min=int(os.environ.get("IDEAS_PER_MIN", "3")),
         ideas_per_day=int(os.environ.get("IDEAS_PER_DAY", "20")),
+        admin_token=os.environ.get("ADMIN_TOKEN", "").strip(),
     )
 
 

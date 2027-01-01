@@ -36,6 +36,19 @@
   --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.16);
 
   --deco-display: none;
+
+  /* 转盘配色：编辑风的浅灰纸面 + 黑指针/黑轴 */
+  --wheel-a: #efeee8;
+  --wheel-b: #e6e4dc;
+  --wheel-c: #f4f2ec;
+  --wheel-d: #eae8e1;
+  --wheel-line: #cfccc3;
+  --wheel-ring: #ffffff;
+  --wheel-text: #141414;
+  --wheel-pointer: #141414;
+  --wheel-hub: #141414;
+  --wheel-hub-text: #ffffff;
+  --wheel-active: #d9d6cc;
 }
 
 /* 顶部导航：极细下划线 + 字距 */

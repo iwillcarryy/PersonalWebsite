@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { Feature } from '../registry'
+import { FeatureIcon } from './SignIcon'
 
 export default function FeatureCard({ feature }: { feature: Feature }) {
   const available = feature.status === 'available'
@@ -7,7 +8,9 @@ export default function FeatureCard({ feature }: { feature: Feature }) {
   const inner = (
     <>
       <div className="flex items-start justify-between">
-        <span className="text-3xl sm:text-4xl">{feature.emoji}</span>
+        <span className="text-3xl sm:text-4xl">
+          <FeatureIcon id={feature.id} emoji={feature.emoji} size={34} />
+        </span>
         <span className={`feature-badge ${available ? '' : 'is-coming'}`}>
           {available ? feature.tag ?? '可以玩' : '敬请期待'}
         </span>

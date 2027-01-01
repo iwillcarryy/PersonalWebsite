@@ -35,6 +35,54 @@ def init_db() -> None:
             )
             """
         )
+        # 展示墙（排行榜）：仅存"公开安全"的字段，默认匿名
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS wall (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                feature TEXT NOT NULL,
+                day TEXT NOT NULL,
+                payload TEXT NOT NULL,
+                score INTEGER,
+                nickname TEXT,
+                status TEXT DEFAULT 'live',
+                ip_hash TEXT,
+                client_id TEXT,
+                created_at TEXT
+            )
+            """
+        )
+        # 兼容已存在的旧库：补 client_id 列（按浏览器去重）
+        try:
+            conn.execute("ALTER TABLE wall ADD COLUMN client_id TEXT")
+        except Exception:
+            pass
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_wall_feature_day ON wall (feature, day)")
+        # 访问统计：每次浏览一行（PV），visitor 为去重标识（UV 用）
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS visits (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                day TEXT NOT NULL,
+                path TEXT NOT NULL,
+                visitor TEXT NOT NULL,
+                referrer TEXT,
+                ip TEXT,
+                region TEXT,
+                created_at TEXT
+            )
+            """
+        )
+        # 兼容旧库：补 ip / region 列
+        try:
+            conn.execute("ALTER TABLE visits ADD COLUMN ip TEXT")
+        except Exception:
+            pass
+        try:
+            conn.execute("ALTER TABLE visits ADD COLUMN region TEXT")
+        except Exception:
+            pass
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_visits_day ON visits (day)")
         conn.commit()
     finally:
         conn.close()

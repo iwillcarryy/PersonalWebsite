@@ -244,3 +244,113 @@ body {
   background: var(--accent);
   box-shadow: 0 0 8px var(--accent);
 }
+
+/* ------------------------------------------------------------------ */
+/* 玩法组件（抽签 / 反应力）—— 令牌驱动，随主题变色                     */
+/* ------------------------------------------------------------------ */
+@keyframes fortune-shake {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  25% {
+    transform: rotate(2.5deg);
+  }
+  50% {
+    transform: rotate(-1.5deg);
+  }
+  75% {
+    transform: rotate(1.5deg);
+  }
+}
+.fortune-slip {
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  animation: fortune-shake 0.16s ease-in-out infinite;
+}
+.fortune-level {
+  font-family: var(--font-display);
+  color: var(--accent);
+  font-weight: var(--hero-weight, 800);
+  line-height: 1;
+}
+.fortune-line {
+  color: var(--text);
+}
+.fortune-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.reaction-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 46vh;
+  padding: 2rem 1.5rem;
+  cursor: pointer;
+  user-select: none;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  transition: background-color 0.08s ease, color 0.08s ease;
+}
+.reaction-stage.is-ready {
+  background: #16a34a;
+  color: #ffffff;
+}
+.reaction-big {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 6vw, 3rem);
+  line-height: 1.2;
+}
+
+/* 今日排行榜（展示墙） */
+.wall-list {
+  margin-top: 0.75rem;
+}
+.wall-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+.wall-row:last-child {
+  border-bottom: none;
+}
+.wall-row.is-me {
+  color: var(--accent);
+  font-weight: 700;
+}
+.wall-rank {
+  flex: none;
+  width: 2rem;
+  font-family: var(--font-display);
+  color: var(--text-muted);
+}
+.wall-row.is-me .wall-rank {
+  color: var(--accent);
+}
+.wall-ms {
+  margin-left: auto;
+  font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fortune-slip {
+    animation: none;
+  }
+}

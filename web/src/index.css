@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Nunito:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+SC:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* 基础：所有颜色/字体/圆角/阴影都来自主题令牌（见 src/theme/themes/*）  */
+/* ------------------------------------------------------------------ */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: var(--bg-image);
+  background-size: var(--bg-size);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------------ */
+/* 语义化皮肤类：组件只关心“是什么”，不写死具体颜色，换主题即换皮肤      */
+/* ------------------------------------------------------------------ */
+.brand {
+  font-family: var(--font-display);
+  color: var(--text);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  color: var(--text);
+  font-weight: var(--hero-weight, 800);
+}
+
+.hero-underline {
+  color: var(--accent);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  color: var(--text);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.deco {
+  display: var(--deco-display, inline);
+}
+
+/* 卡片 */
+.feature-card {
+  background: var(--surface);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.feature-card.is-available:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-pop);
+}
+.feature-card.is-coming {
+  opacity: 0.85;
+  cursor: default;
+}
+
+.feature-badge {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  padding: 0.1rem 0.5rem;
+}
+.feature-badge.is-coming {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+/* 按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 0.55em 1.1em;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow: var(--shadow-pop);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 圆角胶囊（时段切换等） */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+.chip:hover {
+  transform: translateY(-1px);
+}
+.chip-active {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--border);
+}
+
+/* 输入框 */
+.field {
+  border: var(--bw-strong) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.5em 0.8em;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+.field::placeholder {
+  color: var(--text-muted);
+}
+.field:focus {
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+/* 面板 */
+.panel {
+  background: var(--surface-2);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+}
+.panel-soft {
+  background: var(--bg);
+  border: var(--bw-strong) solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+}
+
+/* 小标签（菜品项） */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* 弹窗 */
+.dialog-backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+.dialog {
+  background: var(--surface);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-pop);
+  color: var(--text);
+}
+
+/* 转盘中心按钮 */
+.wheel-btn {
+  background: var(--wheel-hub);
+  color: var(--wheel-hub-text);
+  border: 3px solid var(--wheel-line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-btn);
+  font-family: var(--font-display);
+  font-weight: 700;
+  transition: transform 0.12s ease;
+}
+.wheel-btn:hover:not(:disabled) {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+.wheel-btn:active:not(:disabled) {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+.wheel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 通用小部件（各主题共用） */
+.mono {
+  font-family: var(--font-mono);
+}
+.site-header {
+  background: var(--bg);
+}
+.led {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}

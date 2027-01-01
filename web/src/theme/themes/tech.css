@@ -1,0 +1,287 @@
+/* ============================================================
+   极客科技酷炫风 —— HUD / 终端
+   独立布局：终端封面 + 角标框 + 遥测读数 + 模块化卡片
+   ============================================================ */
+:root[data-theme='tech'] {
+  --bg: #05080d;
+  --bg-image: linear-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+  --bg-size: 34px 34px, 34px 34px;
+
+  --surface: #0b1119;
+  --surface-2: #0f1620;
+  --border: #1d3346;
+  --border-soft: #12232f;
+
+  --text: #dff6ff;
+  --text-muted: #6a8a9c;
+
+  --accent: #22d3ee;
+  --accent-2: #39ff14;
+  --on-accent: #04121a;
+  --ring: rgba(34, 211, 238, 0.6);
+
+  --font-display: 'Space Grotesk', 'Inter', system-ui, 'Microsoft YaHei', sans-serif;
+  --font-body: 'Inter', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius: 6px;
+  --radius-sm: 4px;
+  --radius-pill: 999px;
+  --bw: 1px;
+  --bw-strong: 1px;
+
+  --hero-weight: 800;
+  --shadow-card: 0 0 0 1px rgba(34, 211, 238, 0.14), 0 0 26px rgba(34, 211, 238, 0.07);
+  --shadow-pop: 0 0 20px rgba(34, 211, 238, 0.45);
+  --shadow-btn: 0 0 14px rgba(34, 211, 238, 0.4);
+
+  --deco-display: none;
+
+  --wheel-a: #0b1119;
+  --wheel-b: #0f1620;
+  --wheel-c: #0a1a22;
+  --wheel-d: #0d141d;
+  --wheel-line: #22d3ee;
+  --wheel-ring: #22d3ee;
+  --wheel-text: #7ff3ff;
+  --wheel-pointer: #39ff14;
+  --wheel-hub: #04121a;
+  --wheel-hub-text: #22d3ee;
+  --wheel-active: #123036;
+}
+
+/* 顶部导航：HUD 状态栏 */
+:root[data-theme='tech'] .site-header {
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.tech-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+.tech-online {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+/* 动效 */
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ledPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tech-cursor {
+    animation: blink 1s steps(1) infinite;
+  }
+  .led.blink {
+    animation: ledPulse 1.7s ease-in-out infinite;
+  }
+}
+
+/* 首页 —— 终端封面 */
+.page-tech {
+  color: var(--text);
+}
+.tech-hero {
+  min-height: 100vh;
+  padding: 7rem clamp(1.25rem, 5vw, 4rem) 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.tech-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+.tech-frame {
+  position: relative;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  box-shadow: inset 0 0 46px rgba(34, 211, 238, 0.06);
+}
+.tech-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent);
+}
+.tech-corner--tl {
+  top: -2px;
+  left: -2px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.tech-corner--tr {
+  top: -2px;
+  right: -2px;
+  border-left: 0;
+  border-bottom: 0;
+}
+.tech-corner--bl {
+  bottom: -2px;
+  left: -2px;
+  border-right: 0;
+  border-top: 0;
+}
+.tech-corner--br {
+  bottom: -2px;
+  right: -2px;
+  border-left: 0;
+  border-top: 0;
+}
+.tech-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--accent);
+  margin: 0 0 1rem;
+}
+.tech-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #eafcff;
+  font-size: clamp(2rem, 6vw, 4.6rem);
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  margin: 0;
+  text-shadow: 0 0 30px rgba(34, 211, 238, 0.45);
+}
+.tech-cursor {
+  color: var(--accent);
+}
+.tech-readouts {
+  margin-top: 1.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.tech-readouts span {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.3rem 0.6rem;
+}
+.tech-scroll {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+/* 首页 —— 模块化功能卡片 */
+.tech-modules {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 4rem) 6rem;
+}
+.tech-modules__head {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+.tech-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 760px) {
+  .tech-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.tech-mod {
+  position: relative;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1.25rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.tech-mod.is-available:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.3);
+  transform: translateY(-3px);
+}
+.tech-mod.is-coming {
+  opacity: 0.55;
+  cursor: default;
+}
+.tech-mod__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px dashed var(--border);
+}
+.tech-mod__led {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.tech-mod__emoji {
+  font-size: 1.6rem;
+}
+.tech-mod__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--text);
+  margin: 0.4rem 0;
+  letter-spacing: 0.03em;
+}
+.tech-mod__desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.tech-mod__cta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-top: 1rem;
+}

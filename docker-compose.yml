@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    image: personalweb:latest
+    container_name: personalweb
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # 持久化 SQLite，重建镜像不丢想法数据
+      - ./data:/app/server/data
+    environment:
+      - FEISHU_WEBHOOK_URL=${FEISHU_WEBHOOK_URL:-}
+      - IDEA_SALT=${IDEA_SALT:-change-me}
+      - IDEAS_PER_MIN=${IDEAS_PER_MIN:-3}
+      - IDEAS_PER_DAY=${IDEAS_PER_DAY:-20}

@@ -1,0 +1,48 @@
+/* 手绘趣味风 —— 米白 + 奶油黄 */
+:root[data-theme='handdrawn'] {
+  --bg: #fbf6ea;
+  --bg-image: radial-gradient(rgba(51, 48, 42, 0.035) 1px, transparent 1.4px);
+  --bg-size: 22px 22px;
+
+  --surface: #fdf3d3;
+  --surface-2: #fbf6ea;
+  --border: #33302a;
+  --border-soft: #e7dcc2;
+
+  --text: #33302a;
+  --text-muted: #7c7260;
+
+  --accent: #f5d26b;
+  --accent-2: #fce7a4;
+  --on-accent: #33302a;
+  --ring: rgba(245, 210, 107, 0.6);
+
+  --font-display: 'ZCOOL KuaiLe', 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  --radius: 1.4rem 0.7rem 1.5rem 0.8rem / 0.8rem 1.5rem 0.7rem 1.4rem;
+  --radius-sm: 0.9rem 1.4rem 0.8rem 1.5rem / 1.5rem 0.8rem 1.4rem 0.9rem;
+  --radius-pill: 999px;
+  --bw: 2.5px;
+  --bw-strong: 2px;
+
+  --hero-weight: 800;
+  --shadow-card: 4px 5px 0 rgba(51, 48, 42, 0.12);
+  --shadow-pop: 6px 8px 0 rgba(51, 48, 42, 0.85);
+  --shadow-btn: 3px 4px 0 rgba(51, 48, 42, 0.85);
+
+  --deco-display: inline;
+
+  --wheel-a: #fce7a4;
+  --wheel-b: #fbf0c9;
+  --wheel-c: #f5d26b;
+  --wheel-d: #fef6da;
+  --wheel-line: #33302a;
+  --wheel-ring: #f5d26b;
+  --wheel-text: #33302a;
+  --wheel-pointer: #f5d26b;
+  --wheel-hub: #fce7a4;
+  --wheel-hub-text: #33302a;
+  --wheel-active: #fce7a4;
+}

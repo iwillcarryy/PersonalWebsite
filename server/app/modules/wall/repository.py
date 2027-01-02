@@ -17,8 +17,9 @@ def upsert_best(
     nickname: Optional[str],
     ip_hash: str,
     client_id: Optional[str],
+    lower_better: bool = True,
 ) -> tuple[int, bool, int]:
-    """同一访客当天只保留一行，分数取最优（越小越好）。
+    """同一访客当天只保留一行，分数取最优（由 lower_better 决定方向）。
 
     去重标识：优先用浏览器生成的 client_id，缺失时退回 ip_hash。
     返回 (行id, 本次是否刷新了最好成绩, 榜上当前分数)。
@@ -61,7 +62,11 @@ def upsert_best(
 
         existing_id = int(row["id"])
         existing_score = row["score"]
-        if existing_score is None or score < int(existing_score):
+        improved = (
+            existing_score is None
+            or (score < int(existing_score) if lower_better else score > int(existing_score))
+        )
+        if improved:
             # 更好了：刷新分数与昵称
             conn.execute(
                 "UPDATE wall SET score = ?, payload = ?, nickname = ? WHERE id = ?",
@@ -78,14 +83,15 @@ def upsert_best(
         conn.close()
 
 
-def list_today(feature: str, day: str, limit: int = 20) -> List[dict]:
-    """今日榜单：按 score 升序（数值越小越好，如反应时间）。"""
+def list_today(feature: str, day: str, limit: int = 20, lower_better: bool = True) -> List[dict]:
+    """今日榜单：lower_better 决定按 score 升序（越小越好）还是降序（越大越好）。"""
+    order = "ASC" if lower_better else "DESC"
     conn = connect()
     try:
         rows = conn.execute(
-            "SELECT id, nickname, score, created_at FROM wall "
-            "WHERE feature = ? AND day = ? AND status = 'live' "
-            "ORDER BY score ASC, id ASC LIMIT ?",
+            f"SELECT id, nickname, score, created_at FROM wall "
+            f"WHERE feature = ? AND day = ? AND status = 'live' "
+            f"ORDER BY score {order}, id ASC LIMIT ?",
             (feature, day, limit),
         ).fetchall()
         return [dict(r) for r in rows]

@@ -1,4 +1,4 @@
-"""业务层：反应力成绩上"今日榜"的校验、限频与排名计算。"""
+"""业务层：各游戏成绩上"今日榜"的校验、限频与排名计算（多 feature 通用）。"""
 from __future__ import annotations
 
 import hashlib
@@ -10,9 +10,14 @@ from typing import Deque, Dict, Optional
 from ...core.config import settings
 from . import repository
 
-FEATURE = "reaction"
-MIN_MS = 100  # 低于此值多为作弊/误触
-MAX_MS = 3000
+# 每个榜单的分数区间与好坏方向（lower_better=True 表示越小越好，如反应时间）
+FEATURES: Dict[str, dict] = {
+    "reaction": {"min": 100, "max": 3000, "lower_better": True},
+    "mole": {"min": 0, "max": 999, "lower_better": False},
+    "color": {"min": 0, "max": 999, "lower_better": False},
+    "memory": {"min": 1, "max": 99, "lower_better": False},
+}
+
 PER_MIN = 10
 PER_DAY = 300
 
@@ -42,22 +47,27 @@ def _today() -> str:
     return date.today().isoformat()
 
 
-def submit_reaction(
+def submit(
     *,
-    ms: int,
+    feature: str,
+    score: int,
     nickname: Optional[str],
     honeypot: Optional[str],
     client_id: Optional[str],
     ip: str,
 ) -> dict:
+    cfg = FEATURES.get(feature)
+    if cfg is None:
+        return {"ok": False, "error": "未知的榜单"}
+
     # 蜜罐命中：假装成功、不入库
     if honeypot:
         return {"ok": True, "id": 0}
 
-    if ms < MIN_MS:
-        return {"ok": False, "error": "这个手速不太真实，正常测一次哦～"}
-    if ms > MAX_MS:
-        return {"ok": False, "error": "成绩超出范围了，重新测一次吧"}
+    if score < cfg["min"]:
+        return {"ok": False, "error": "这个成绩不太真实，再来一次哦～"}
+    if score > cfg["max"]:
+        return {"ok": False, "error": "成绩超出范围了，重新来一次吧"}
 
     key = _ip_hash(ip)
     if not _rate_ok(key):
@@ -66,27 +76,36 @@ def submit_reaction(
     nick = (nickname or "").strip()[:16] or None
     cid = (client_id or "").strip()[:64] or None
     entry_id, is_best, best_score = repository.upsert_best(
-        feature=FEATURE,
+        feature=feature,
         day=_today(),
-        payload={"ms": ms},
-        score=ms,
+        payload={"score": score},
+        score=score,
         nickname=nick,
         ip_hash=key,
         client_id=cid,
+        lower_better=cfg["lower_better"],
     )
     return {"ok": True, "id": entry_id, "best": is_best, "score": best_score}
 
 
-def get_leaderboard(my_ms: Optional[int] = None) -> dict:
+def get_leaderboard(feature: str, my_score: Optional[int] = None) -> dict:
+    cfg = FEATURES.get(feature)
+    if cfg is None:
+        return {"ok": False, "total": 0, "top": []}
     day = _today()
-    top = repository.list_today(FEATURE, day, limit=20)
-    scores = repository.today_scores(FEATURE, day)
+    lower = cfg["lower_better"]
+    top = repository.list_today(feature, day, limit=20, lower_better=lower)
+    scores = repository.today_scores(feature, day)
     total = len(scores)
 
     result: dict = {"ok": True, "total": total, "top": top}
-    if my_ms is not None and total > 0:
-        rank = sum(1 for s in scores if s < my_ms) + 1
-        beat = sum(1 for s in scores if s > my_ms)
+    if my_score is not None and total > 0:
+        if lower:
+            rank = sum(1 for s in scores if s < my_score) + 1
+            beat = sum(1 for s in scores if s > my_score)
+        else:
+            rank = sum(1 for s in scores if s > my_score) + 1
+            beat = sum(1 for s in scores if s < my_score)
         result["rank"] = rank
         result["beatPercent"] = round(100 * beat / total)
     return result

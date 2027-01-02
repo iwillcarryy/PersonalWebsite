@@ -1,9 +1,9 @@
 """数据访问层：想法记录的读写。"""
 from __future__ import annotations
 
-from datetime import datetime
 from typing import Optional
 
+from ...core import clock
 from ...infra.database import connect
 
 
@@ -16,7 +16,7 @@ def insert_idea(
     ip_hash: str,
     ua: str,
 ) -> int:
-    created_at = datetime.now().astimezone().isoformat(timespec="seconds")
+    created_at = clock.stamp()
     conn = connect()
     try:
         cur = conn.execute(

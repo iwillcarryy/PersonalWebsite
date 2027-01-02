@@ -1,7 +1,10 @@
 import FeatureCard from '../../components/FeatureCard'
 import { FEATURES } from '../../registry'
+import { useFlags } from '../flags/context'
 
 export default function HandHome() {
+  const { isOpen } = useFlags()
+  const features = FEATURES.filter((f) => isOpen(f.id))
   return (
     <div>
       {/* 满屏主视觉 */}
@@ -46,7 +49,7 @@ export default function HandHome() {
           <span className="muted mb-1 text-sm">目前就几个，后面慢慢加。我知道你很急，但你先别急...</span>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((f) => (
+          {features.map((f) => (
             <FeatureCard key={f.id} feature={f} />
           ))}
         </div>

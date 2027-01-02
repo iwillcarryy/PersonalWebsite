@@ -2,11 +2,11 @@
 from __future__ import annotations
 
 import logging
-import time
 from typing import List, Optional
 
 import httpx
 
+from ...core import clock
 from ...core.config import settings
 
 log = logging.getLogger("ideas.notifier")
@@ -38,7 +38,7 @@ async def push_idea(
 
     signer = nickname.strip() if nickname and nickname.strip() else "匿名访客"
     cat = category.strip() if category else "未分类"
-    when = time.strftime("%Y-%m-%d %H:%M")
+    when = clock.now().strftime("%Y-%m-%d %H:%M")
     elements: List[dict] = [
         {"tag": "div", "text": {"tag": "lark_md", "content": content}},
         {"tag": "hr"},

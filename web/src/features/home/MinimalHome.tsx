@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom'
 import { FEATURES } from '../../registry'
+import { useFlags } from '../flags/context'
 
 export default function MinimalHome() {
+  const { isOpen } = useFlags()
+  const features = FEATURES.filter((f) => isOpen(f.id))
   return (
     <div className="page-minimal">
       {/* 封面 */}
@@ -37,10 +40,10 @@ export default function MinimalHome() {
       <section className="min-list" id="features">
         <header className="min-list__head">
           <span>Index — 这里能玩点啥</span>
-          <span>0{FEATURES.length} 项</span>
+          <span>0{features.length} 项</span>
         </header>
 
-        {FEATURES.map((f, i) => {
+        {features.map((f, i) => {
           const available = f.status === 'available'
           const no = String(i + 1).padStart(2, '0')
           const content = (

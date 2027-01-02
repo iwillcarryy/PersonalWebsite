@@ -83,6 +83,16 @@ def init_db() -> None:
         except Exception:
             pass
         conn.execute("CREATE INDEX IF NOT EXISTS idx_visits_day ON visits (day)")
+        # 功能开关：只保存被手动改动过的项，没有记录视为开放
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS feature_flags (
+                key TEXT PRIMARY KEY,
+                enabled INTEGER NOT NULL DEFAULT 1,
+                updated_at TEXT
+            )
+            """
+        )
         conn.commit()
     finally:
         conn.close()

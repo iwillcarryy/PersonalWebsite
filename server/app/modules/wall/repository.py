@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime
 from typing import List, Optional
 
+from ...core import clock
 from ...infra.database import connect
 
 
@@ -24,7 +24,7 @@ def upsert_best(
     去重标识：优先用浏览器生成的 client_id，缺失时退回 ip_hash。
     返回 (行id, 本次是否刷新了最好成绩, 榜上当前分数)。
     """
-    created_at = datetime.now().astimezone().isoformat(timespec="seconds")
+    created_at = clock.stamp()
     conn = connect()
     try:
         if client_id:

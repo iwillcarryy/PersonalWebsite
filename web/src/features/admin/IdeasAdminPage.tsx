@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import AdminTitle from '../../components/AdminTitle'
+import { formatDateTime } from '../../lib/datetime'
 
 interface Idea {
   id: number
@@ -79,9 +80,14 @@ export default function IdeasAdminPage() {
       <AdminTitle section="想法管理" />
       <div className="mb-6 flex items-center justify-between">
         <span className="brand text-lg">💡 想法管理</span>
-        <Link to="/admin" className="muted text-sm hover:underline">
-          ← 访问统计
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link to="/admin" className="muted text-sm hover:underline">
+            ← 访问统计
+          </Link>
+          <Link to="/admin/features" className="accent text-sm hover:underline">
+            功能管理 →
+          </Link>
+        </div>
       </div>
 
       <div className="panel p-5">
@@ -123,7 +129,7 @@ export default function IdeasAdminPage() {
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="mono muted">
-                    #{it.id} · {it.created_at.slice(5, 16).replace('T', ' ')}
+                    #{it.id} · {formatDateTime(it.created_at)}
                   </span>
                   <span className="chip">{it.category ?? '未分类'}</span>
                 </div>

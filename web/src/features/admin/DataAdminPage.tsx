@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import AdminTitle from '../../components/AdminTitle'
 
 interface Column {
@@ -131,6 +132,15 @@ export default function DataAdminPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 pb-24 pt-24">
       <AdminTitle section="数据管理" />
+
+      <div className="mb-6 flex items-center justify-end gap-3">
+        <Link to="/admin" className="muted text-sm hover:underline">
+          ← 访问统计
+        </Link>
+        <Link to="/admin/features" className="accent text-sm hover:underline">
+          功能管理 →
+        </Link>
+      </div>
 
       <div className="panel p-5">
         <div className="flex flex-wrap items-center gap-2 text-sm">

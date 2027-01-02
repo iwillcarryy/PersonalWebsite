@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import AdminTitle from '../../components/AdminTitle'
+import { formatDateTime } from '../../lib/datetime'
 
 interface DayStat {
   day: string
@@ -105,6 +106,9 @@ export default function AdminPage() {
           </Link>
           <Link to="/admin/ideas" className="accent text-sm hover:underline">
             想法管理 →
+          </Link>
+          <Link to="/admin/features" className="accent text-sm hover:underline">
+            功能管理 →
           </Link>
           <span className="muted text-sm">仅自己可见</span>
         </div>
@@ -250,7 +254,7 @@ export default function AdminPage() {
                 style={{ borderBottom: '1px solid var(--border)', paddingBottom: '0.3rem' }}
               >
                 <span className="mono muted" style={{ width: '6.5rem' }}>
-                  {v.created_at.slice(5, 16).replace('T', ' ')}
+                  {formatDateTime(v.created_at)}
                 </span>
                 <span className="mono" style={{ width: '6rem' }}>
                   {v.ip ?? '—'}

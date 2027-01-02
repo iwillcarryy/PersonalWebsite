@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 import hashlib
-from datetime import date
 from typing import Optional
 
+from ...core import clock
 from ...core.config import settings
 from . import geo, repository
 
@@ -47,7 +47,7 @@ def record(
     if any(k in (ua or "").lower() for k in _BOT_KEYWORDS):
         return {"ok": True}
     repository.insert_visit(
-        day=date.today().isoformat(),
+        day=clock.today().isoformat(),
         path=p,
         visitor=_visitor(client_id, ip),
         referrer=(referrer or "").strip()[:200],

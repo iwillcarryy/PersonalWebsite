@@ -11,6 +11,7 @@ from .modules.ideas import router as ideas_router
 from .modules.wall import router as wall_router
 from .modules.track import router as track_router
 from .modules.dataadmin import router as dataadmin_router
+from .modules.features import router as features_router
 
 # 目录结构：server/app/main.py -> 项目根 / web / dist
 BASE_DIR = Path(__file__).resolve().parent.parent  # server/
@@ -30,6 +31,7 @@ app.include_router(ideas_router, prefix="/api")
 app.include_router(wall_router, prefix="/api")
 app.include_router(track_router, prefix="/api")
 app.include_router(dataadmin_router, prefix="/api")
+app.include_router(features_router, prefix="/api")
 
 
 if WEB_DIST.exists():

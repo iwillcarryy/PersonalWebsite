@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom'
 import { FEATURES } from '../../registry'
 import { FeatureIcon } from '../../components/SignIcon'
+import { useFlags } from '../flags/context'
 
 export default function TechHome() {
+  const { isOpen } = useFlags()
+  const features = FEATURES.filter((f) => isOpen(f.id))
   return (
     <div className="page-tech">
       {/* 终端封面 */}
@@ -39,9 +42,9 @@ export default function TechHome() {
 
       {/* 模块化功能卡片 */}
       <section className="tech-modules" id="features">
-        <div className="tech-modules__head">// MODULES — 这里能玩点啥 · 0{FEATURES.length}</div>
+        <div className="tech-modules__head">// MODULES — 这里能玩点啥 · 0{features.length}</div>
         <div className="tech-grid">
-          {FEATURES.map((f, i) => {
+          {features.map((f, i) => {
             const available = f.status === 'available'
             const body = (
               <>

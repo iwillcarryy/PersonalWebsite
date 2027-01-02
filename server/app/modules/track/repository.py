@@ -1,9 +1,10 @@
 """数据访问层：访问记录（visits）读写与每日聚合。"""
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta
+from datetime import timedelta
 from typing import List, Optional
 
+from ...core import clock
 from ...infra.database import connect
 
 
@@ -16,7 +17,7 @@ def insert_visit(
     ip: Optional[str],
     region: Optional[str],
 ) -> None:
-    created_at = datetime.now().astimezone().isoformat(timespec="seconds")
+    created_at = clock.stamp()
     conn = connect()
     try:
         conn.execute(
@@ -45,7 +46,7 @@ def daily_stats(days: int) -> List[dict]:
 
 def region_stats(days: int) -> List[dict]:
     """最近 days 天各地区访客（去重）与浏览量。"""
-    cutoff = (date.today() - timedelta(days=days)).isoformat()
+    cutoff = (clock.today() - timedelta(days=days)).isoformat()
     conn = connect()
     try:
         rows = conn.execute(

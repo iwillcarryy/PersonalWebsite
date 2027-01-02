@@ -349,8 +349,321 @@ body {
   font-family: var(--font-mono);
 }
 
+/* 剧情馆（选择式剧情）—— 剧照与文字同处一卡，文字逐条浮出 */
+.story-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.story-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  min-height: clamp(300px, 46vw, 400px);
+  background: #0a0e10;
+}
+
+.story-stage-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: story-fade 0.5s ease both;
+}
+.story-stage-img.is-drift {
+  animation: story-fade 0.5s ease both, story-drift 22s ease-in-out infinite alternate;
+}
+.story-stage-img.is-flicker {
+  animation: story-fade 0.5s ease both, story-flicker 7s linear infinite;
+}
+.story-stage-img.is-ripple {
+  animation: story-fade 0.5s ease both, story-ripple 12s ease-in-out infinite;
+}
+.story-stage-img.is-pulse {
+  animation: story-fade 0.5s ease both, story-pulse-img 5s ease-in-out infinite;
+}
+
+/* 压暗下半部，保证叠在剧照上的文字始终读得清 */
+.story-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(6, 9, 10, 0.96) 0%,
+    rgba(6, 9, 10, 0.88) 42%,
+    rgba(6, 9, 10, 0.58) 74%,
+    rgba(6, 9, 10, 0.34) 100%
+  );
+}
+
+.story-stage-body {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(1rem, 3.2vw, 1.6rem);
+  color: #f4f1ea;
+}
+.story-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.story-stage-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #ffffff;
+  font-size: clamp(1.05rem, 3.2vw, 1.35rem);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+.story-stage-meta {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.story-lines p {
+  margin: 0 0 0.6em;
+  color: rgba(255, 255, 255, 0.93);
+  font-size: 0.97rem;
+  line-height: 1.85;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+  animation: story-line-in 0.5s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.32s);
+}
+.story-lines p:last-child {
+  margin-bottom: 0;
+}
+
+.story-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.1rem 1.15rem;
+  background: var(--surface);
+  border-top: var(--bw) solid var(--border);
+  animation: story-line-in 0.45s ease both;
+  animation-delay: var(--delay, 0s);
+}
+
+@media (max-width: 640px) {
+  .story-stage {
+    aspect-ratio: 4 / 5;
+    min-height: 340px;
+  }
+}
+
+.story-card-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: var(--bw) solid var(--border);
+}
+
+@keyframes story-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes story-drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.09) translate3d(-1.2%, -1%, 0);
+  }
+}
+@keyframes story-flicker {
+  0%,
+  100% {
+    filter: brightness(1) contrast(1.02);
+  }
+  8% {
+    filter: brightness(0.8);
+  }
+  9% {
+    filter: brightness(1.07);
+  }
+  10% {
+    filter: brightness(0.88);
+  }
+  12% {
+    filter: brightness(1) contrast(1.02);
+  }
+  48% {
+    filter: brightness(0.94);
+  }
+  49% {
+    filter: brightness(1.03);
+  }
+  50% {
+    filter: brightness(1) contrast(1.02);
+  }
+}
+@keyframes story-ripple {
+  0%,
+  100% {
+    transform: scale(1.03);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.07) translateY(-1%);
+    filter: brightness(1.12);
+  }
+}
+@keyframes story-pulse-img {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.16);
+  }
+}
+@keyframes story-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.story-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.7em 1em;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text);
+  background: var(--surface);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-btn);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+.story-choice:hover {
+  transform: translateX(3px);
+  box-shadow: var(--shadow-pop);
+}
+.story-choice:active {
+  transform: translateX(1px);
+}
+.story-choice-label {
+  flex: 1;
+}
+.story-choice-tag {
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0.1rem 0.55rem;
+}
+
+.story-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.story-tag-chip.is-on {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--border);
+}
+
+.story-clue {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0.2rem 0.65rem;
+}
+.story-clue.is-on {
+  color: var(--text);
+  border-style: solid;
+  background: var(--surface);
+}
+
+.story-tag-track {
+  height: 0.45rem;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.story-tag-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+  transition: width 0.4s ease;
+}
+
+.story-gallery-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.story-gallery-row:last-child {
+  border-bottom: none;
+}
+.story-gallery-row.is-locked {
+  color: var(--text-muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fortune-slip {
     animation: none;
   }
+  .story-choice:hover,
+  .story-choice:active {
+    transform: none;
+  }
+  .story-tag-fill {
+    transition: none;
+  }
+  .story-stage-img,
+  .story-lines p,
+  .story-choices {
+    animation: none;
+  }
 }
+

@@ -4,9 +4,9 @@ from __future__ import annotations
 import hashlib
 import time
 from collections import defaultdict, deque
-from datetime import date
 from typing import Deque, Dict, Optional
 
+from ...core import clock
 from ...core.config import settings
 from . import repository
 
@@ -44,7 +44,7 @@ def _rate_ok(key: str) -> bool:
 
 
 def _today() -> str:
-    return date.today().isoformat()
+    return clock.today().isoformat()
 
 
 def submit(
